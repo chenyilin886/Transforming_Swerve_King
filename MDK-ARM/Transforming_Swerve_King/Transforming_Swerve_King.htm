@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Transforming_Swerve_King\Transforming_Swerve_King.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Transforming_Swerve_King\Transforming_Swerve_King.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Fri Jun 26 21:15:48 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Sun Jun 28 15:45:55 2026
 <BR><P>
 <H3>Maximum Stack Usage =        644 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -795,7 +795,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[aa]"></a>Chassis_Task_Loop</STRONG> (Thumb, 1016 bytes, Stack size 120 bytes, chassistask.o(.text.Chassis_Task_Loop))
+<P><STRONG><a name="[aa]"></a>Chassis_Task_Loop</STRONG> (Thumb, 952 bytes, Stack size 120 bytes, chassistask.o(.text.Chassis_Task_Loop))
 <BR><BR>[Stack]<UL><LI>Max Depth = 628<LI>Call Chain = Chassis_Task_Loop &rArr; Steer_Task_Loop() &rArr; BSP::Motor::LK::LkMotorBase&lang;(unsigned char)4&rang;::ctrl_Multi(short const*) &rArr; HAL::CAN::get_can_bus_instance() &rArr; HAL::CAN::CanBus::instance() &rArr; HAL::CAN::CanBus::CanBus() &rArr; HAL::CAN::CanDevice::CanDevice(CAN_HandleTypeDef*, unsigned int, unsigned int) &rArr; std::__2::vector&lang;std::__2::function&lang;void (HAL::CAN::Frame const&)&rang;, std::__2::allocator&lang;std::__2::function&lang;void (HAL::CAN::Frame const&)&rang;&rang;&rang;::vector__sub_object[abi:v180000]() &rArr; std::__2::__compressed_pair&lang;std::__2::function&lang;void (HAL::CAN::Frame const&)&rang;*, std::__2::allocator&lang;std::__2::function&lang;void (HAL::CAN::Frame const&)&rang;&rang;&rang;::__compressed_pair__sub_object[abi:v180000]&lang;std::nullptr_t, std::__2::__default_init_tag&rang;(std::nullptr_t&&, std::__2::__default_init_tag&&) &rArr; std::__2::__compressed_pair_elem&lang;std::__2::allocator&lang;std::__2::function&lang;void (HAL::CAN::Frame const&)&rang;&rang;, 1, true&rang;::__compressed_pair_elem__sub_object[abi:v180000](std::__2::__default_init_tag) &rArr; std::__2::allocator&lang;std::__2::function&lang;void (HAL::CAN::Frame const&)&rang;&rang;::allocator__sub_object[abi:v180000]() &rArr; std::__2::__non_trivial_if&lang;true, std::__2::allocator&lang;std::__2::function&lang;void (HAL::CAN::Frame const&)&rang;&rang;&rang;::__non_trivial_if__sub_object[abi:v180000]()
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP::Vofa_t::Send6Floats(float, float, float, float, float, float)

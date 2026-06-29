@@ -554,22 +554,27 @@ extern "C" void Chassis_Task_Loop(void)
         Ramp_Params.last_tar_speed[i] = ramped_tar_speed;
 
         // ===== 步骤2：PID计算（用斜坡后的目标）=====
-        // 目标速度为0：清除PID累积值，电机输出零电流
-        if (ramped_tar_speed == 0)
-        {
-            pid_vel_Wheel[i].clearPID();
-            Wheel_Data.final_3508_Out[i] = 0;
-        }
-        else
-        {
-            // 目标非零：正常PID计算（用斜坡后的目标）
-            pid_vel_Wheel[i].GetPidInc(
-                Kpid_3508_vel,
-                ramped_tar_speed,  // ← 用斜坡后的目标，不是原始目标
-                BSP::Motor::Dji::Motor3508.getVelocityRpm(i + 1),
-                16384.0f);
-            Wheel_Data.final_3508_Out[i] = pid_vel_Wheel[i].GetCout();
-        }
+        // 目标归零时：不清除PID，让增量式PID自然制动
+        // 增量式PID特性：误差=-feedback → ΔI累积负值 → cout变为反向电流 → 主动制动
+        //
+        // 原理：
+        // - 目标归零：tar_speed=0
+        // - 误差：0 - feedback = -feedback（负值）
+        // - ΔI：ki * (-feedback)，每帧累积负值
+        // - cout：逐渐变为负值（反向电流）
+        // - 电机输出反向力矩 → 主动制动，底盘快速停下
+        //
+        // 注意：
+        // - 增量式PID的积分项不会累积历史误差，只累积当前误差
+        // - 当feedback接近零时，ΔI接近零，cout稳定，电机自然停止
+        // - 如果反馈完全为0，误差为0，ΔI为0，cout不再变化，电机输出恒定值（可能残留）
+        // - 残留累积可能导致低速抖动，后续可添加速度死区检测清除PID
+        pid_vel_Wheel[i].GetPidInc(
+            Kpid_3508_vel,
+            ramped_tar_speed,  // 可能为0（归零时）
+            BSP::Motor::Dji::Motor3508.getVelocityRpm(i + 1),
+            16384.0f);
+        Wheel_Data.final_3508_Out[i] = pid_vel_Wheel[i].GetCout();
     }
 
     // 4. CAN 电流下发到 3508

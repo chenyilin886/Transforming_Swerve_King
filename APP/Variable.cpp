@@ -142,7 +142,7 @@ Remote_Data_t Remote_Data = {0};
 Remote_Params_t Remote_Params = {
     .max_vx = 20.0f,         // 最大前进速度
     .max_vy = 20.0f,         // 最大横移速度
-    .max_vw = 100.0f,         // 最大旋转速度
+    .max_vw = 80.0f,         // 最大旋转速度
     .dead_zone = 0.05f      // 摇杆死区 5%
 };
 
@@ -168,7 +168,7 @@ ChassisState_Data_t ChassisState_Data = {
 // max_delta_per_frame = max_rate * control_period = 1000 * 0.001 = 1 rpm
 // 每帧最多改变1 rpm，1秒内最多改变1000 rpm
 Ramp_Params_t Ramp_Params = {
-    .max_rate = 25000.0f,        // 1000 rpm/s（推荐初始值）
+    .max_rate = 20000.0f,        // 1000 rpm/s（推荐初始值）
     .control_period = 0.001f,   // 1ms（1kHz任务）
     .last_tar_speed = {0, 0, 0, 0}  // 上次目标速度初始为0
 };

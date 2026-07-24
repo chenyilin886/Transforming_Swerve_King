@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F407xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../BSP;../BSP/Common/StateWatch;../BSP/Motor;../BSP/Motor/Dji;../BSP/Motor/Lk;../HAL/CAN;../HAL/CAN/interface;../HAL/CAN/impl;../Algorithm;../APP;../Task;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F;../Middlewares/Third_Party/FreeRTOS/Source/portable</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../BSP;../BSP/Common/StateWatch;../BSP/Motor;../BSP/Motor/Dji;../BSP/Motor/Lk;../HAL/CAN;../HAL/CAN/interface;../HAL/CAN/impl;../Algorithm;../APP;../APP/Communication;../Task;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F;../Middlewares/Third_Party/FreeRTOS/Source/portable</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1011,6 +1011,16 @@
               <FileType>5</FileType>
               <FilePath>../APP/Vofa.hpp</FilePath>
             </File>
+            <File>
+              <FileName>BoardComm.cpp</FileName>
+              <FileType>8</FileType>
+              <FilePath>../APP/Communication/BoardComm.cpp</FilePath>
+            </File>
+            <File>
+              <FileName>BoardComm.hpp</FileName>
+              <FileType>5</FileType>
+              <FilePath>../APP/Communication/BoardComm.hpp</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1040,6 +1050,11 @@
               <FileName>ChassisTask.cpp</FileName>
               <FileType>8</FileType>
               <FilePath>../Task/ChassisTask.cpp</FilePath>
+            </File>
+            <File>
+              <FileName>CommTask.cpp</FileName>
+              <FileType>8</FileType>
+              <FilePath>../Task/CommTask.cpp</FilePath>
             </File>
           </Files>
         </Group>

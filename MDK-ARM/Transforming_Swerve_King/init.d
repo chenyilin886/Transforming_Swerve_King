@@ -787,4 +787,6 @@
   ..\BSP\Remote\..\..\APP\..\BSP\Motor\Lk\Lk_motor.hpp \
   ..\BSP\Remote\..\..\APP\..\Algorithm\PID.hpp \
   ..\BSP\Remote\..\..\APP\..\Algorithm\..\BSP\stdxxx.hpp \
-  ..\BSP\Remote\..\..\APP\..\Algorithm\Tools.hpp
+  ..\BSP\Remote\..\..\APP\..\Algorithm\Tools.hpp \
+  ..\BSP\..\APP\Communication\BoardComm.hpp \
+  ..\BSP\..\BSP\Common\StateWatch\state_watch.hpp

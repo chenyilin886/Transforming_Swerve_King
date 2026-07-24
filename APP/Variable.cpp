@@ -11,7 +11,7 @@
 // ===== 3508 速度环 PID 参数 =====
 // 初始参数：kp=10, ki=0, kd=0（增量式 PID）
 // Watch 中可直接修改 Kpid_3508_vel.kp/ki/kd 进行在线调参
-Kpid_t Kpid_3508_vel(0, 0, 0);
+Kpid_t Kpid_3508_vel(4, 0, 0);
 
 // 4 个轮速度环 PID 实例（增量式）
 // 增量式 PID 不需要积分隔离和积分限幅（积分项只依赖当前误差）
@@ -27,7 +27,7 @@ PID pid_vel_Wheel[4] = {
 // kp=5.0：角度误差 1° → 目标速度 5 rpm（适中响应）
 // ki=0：角度环不使用积分（速度环会消除稳态误差）
 // kd=0：暂不使用微分（避免噪声放大）
-Kpid_t Kpid_4005_angle(0, 0, 0);
+Kpid_t Kpid_4005_angle(15, 0, 0);
 
 // 4 个舵向角度环 PID 实例（位置式）
 // Break_I=10：角度误差小于 10° 时才积分（当前 ki=0，此参数无效）
@@ -44,7 +44,7 @@ PID pid_angle_Steer[4] = {
 // kp=20：速度误差 1 rpm → 力矩增量 20（快速响应）
 // ki=0：增量式 PID 不需要积分项（增量本身包含积分效果）
 // kd=0：暂不使用微分
-Kpid_t Kpid_4005_vel(0, 0, 0);
+Kpid_t Kpid_4005_vel(2.8, 0, 0);
 
 // 4 个舵向速度环 PID 实例（增量式）
 // 增量式 PID 不需要积分隔离和积分限幅
@@ -53,6 +53,70 @@ PID pid_vel_Steer[4] = {
     {0, 0},
     {0, 0},
     {0, 0},
+};
+
+// ===== 底盘跟随参数初始化【新增】=====
+// 
+// 功能：统一管理底盘跟随控制的所有参数
+// 
+// 参数说明：
+// - kp：比例系数，控制响应速度
+//   推荐值：3.0（角度误差1 rad → 旋转速度3 rad/s）
+//   调参方法：从1.0开始，逐步增加直到响应满意
+//   
+// - ki：积分系数，消除稳态误差
+//   初始值：0.0（先验证P控制，再添加I项）
+//   添加时机：如果底盘无法完全对齐云台（有稳态误差）
+//   典型值：0.1~0.5
+//   
+// - kd：微分系数，抑制震荡
+//   初始值：0.0（先验证P控制，再添加D项）
+//   添加时机：如果底盘来回摆动（有震荡）
+//   典型值：0.5~2.0
+//
+// - dead_zone：死区阈值
+//   推荐值：0.05 rad（约3°）
+//   物理意义：角度误差小于此值时，底盘停止旋转
+//   作用：避免零位附近的抖动，提高稳定性
+//   调参范围：0.02~0.10 rad（1°~6°）
+//
+// - max_vw：最大旋转速度
+//   推荐值：6.0 rad/s（约360°/s）
+//   物理意义：限制底盘旋转速度，防止过快旋转
+//   调参范围：4.0~10.0 rad/s（约230°~570°/s）
+//
+// - Break_I：积分隔离阈值
+//   推荐值：0.1 rad（约6°）
+//   物理意义：角度误差小于此值时才积分
+//   作用：防止大误差时积分饱和
+//
+// - MixI：积分限幅
+//   推荐值：2.0
+//   物理意义：限制积分输出范围
+//   作用：防止积分项过大导致超调
+//
+ChassisFollow_Params_t ChassisFollow_Params = {
+    // ===== PID参数 =====
+    .kp = 60.0f,              // 比例系数（推荐初始值）
+    .ki = 0.0f,              // 积分系数（初始为0）
+    .kd = 0.0f,              // 微分系数（初始为0）
+    
+    // ===== 控制参数 =====
+    .dead_zone = 0.1f,      // 死区阈值（约4°）
+    .max_vw = 20.0f,          // 最大旋转速度（约360°/s）
+    
+    // ===== PID实例参数 =====
+    .Break_I = 0.08f,         // 积分隔离阈值
+    .MixI = 2.0f             // 积分限幅
+};
+
+// 底盘跟随PID实例（位置式）
+// 注意：使用位置式PID，输出绝对值
+// 输出限幅：由 ChassisFollow_Params.max_vw 控制（约360°/s）
+// 参数：由 ChassisFollow_Params.kp/ki/kd 控制
+PID pid_chassis_follow = {
+    0.1f,   // Break_I：积分隔离阈值（从 ChassisFollow_Params 读取）
+    2.0f    // MixI：积分限幅（从 ChassisFollow_Params 读取）
 };
 
 // ===== 轮向电机数据（3508）=====
@@ -81,6 +145,7 @@ Steer_Data_t Steer_Data = {
     .tar_speed = {0, 0, 0, 0},
     .cur_speed = {0, 0, 0, 0},
     .final_4005_Out = {0, 0, 0, 0},
+    .torque_Nm = {0, 0, 0, 0},
     .angle_diff = {0, 0, 0, 0},
     
     // ===== 使能标志（上电自动启动）=====
@@ -91,7 +156,8 @@ Steer_Data_t Steer_Data = {
     // ===== 零位校准参数（固化）=====
     // 用户提供的 offset 值（度）
     // encoder_angle - offset = real_angle
-    .offset = {254.119263f, 153.71521f, 64.6105957f, 318.78479f},
+    // 更新日期：2026-07-21
+    .offset = {169.151001f, 350.826416f, 266.973267f, 104.051514f},
     
     // 真实角度、编码器角度初始化为 0（运行时计算）
     .real_angle = {0, 0, 0, 0},
@@ -126,9 +192,9 @@ Kinematics_Params_t Kinematics_Params = {
         -3.0f * M_PI / 4.0f,// 轮3：-135°（左后方）
         -M_PI / 4.0f        // 轮4：-45°（右后方）
     },
-    .Phase = {-0.11, -0.11, 0, 0},  // 相位补偿（无相位补偿）
-    .SpeedGain = 1.0f,      // 速度增益系数
-    .RotationalGain = 1.0f  // 旋转增益系数
+    .Phase = {0.0299999993f, 0.0f, -0.0599999987f, 0.0f},  // 相位补偿（2026-07-21 标定）
+    .SpeedGain = 2.0f,      // 速度增益系数
+    .RotationalGain = 2.0f  // 旋转增益系数
 };
 
 // ===== 遥控器数据（DR16）=====
@@ -139,11 +205,12 @@ Remote_Data_t Remote_Data = {0};
 // ===== 速度映射参数 =====
 // 将遥控器摇杆值（-1.0~1.0）映射到底盘速度（m/s, rad/s）
 // Watch 中可修改 Remote_Params 的参数
+// 注意：底盘跟随参数已独立为 ChassisFollow_Params
 Remote_Params_t Remote_Params = {
     .max_vx = 20.0f,         // 最大前进速度
     .max_vy = 20.0f,         // 最大横移速度
     .max_vw = 80.0f,         // 最大旋转速度
-    .dead_zone = 0.05f      // 摇杆死区 5%
+    .dead_zone = 0.05f       // 摇杆死区 5%
 };
 
 // ===== 底盘状态机数据 =====
@@ -171,4 +238,36 @@ Ramp_Params_t Ramp_Params = {
     .max_rate = 20000.0f,        // 1000 rpm/s（推荐初始值）
     .control_period = 0.001f,   // 1ms（1kHz任务）
     .last_tar_speed = {0, 0, 0, 0}  // 上次目标速度初始为0
+};
+
+// ===== 板间通信调试数据 =====
+// 初始化为默认值，上电后由 BoardComm 更新
+// Watch 中可观察 BoardComm_Data 的所有字段
+BoardCommDebug_t BoardComm_Data = {
+    // ===== 接收数据（云台→底盘）=====
+    .LX = 110,                   // 右摇杆X中值
+    .LY = 110,                   // 右摇杆Y中值
+    .Rotating_vel = 110,         // 小陀螺速度中值
+    .wheel = 0,                  // 拨轮中值
+    .Yaw_encoder_angle_err = 0.0f,
+    .chassis_mode = 0,
+    .friction_enabled = 0,
+    .Vision = 0,
+
+    // ===== 连接状态 =====
+    .online = false,
+    .last_frame_time = 0,
+    .frame_timeout_cnt = 0,
+
+    // ===== 发送数据（底盘→云台）=====
+    .booster_now_heat = 0,
+    .booster_heat_max = 0,
+    .booster_heat_cd = 0,
+    .launch_speed = 0.0f,
+
+    // ===== CAN统计 =====
+    .rx_frame1_cnt = 0,
+    .rx_frame2_cnt = 0,
+    .tx_frame_cnt = 0,
+    .error_cnt = 0
 };

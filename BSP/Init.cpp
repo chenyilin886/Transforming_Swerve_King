@@ -10,6 +10,7 @@
 #include "Motor/Dji/DjiMotor.hpp"
 #include "Motor/Lk/Lk_motor.hpp"
 #include "Remote/DR16.hpp"
+#include "../APP/Communication/BoardComm.hpp"
 
 // 全局调试变量实例
 chassis_debug_t chassis_debug = {0};
@@ -26,6 +27,7 @@ bool InitFlag = false;
  * - 使能接收中断
  * 
  * 随后使能 MG4005 舵向电机，触发其开始上报反馈。
+ * 初始化板间通信模块（云台→底盘数据接收）。
  */
 extern "C" void Init()
 {
@@ -40,6 +42,10 @@ extern "C" void Init()
 
     // 初始化 DR16 遥控器（启动 UART3 DMA + 空闲中断接收）
     DR16.Init();
+
+    // ========== 初始化板间通信（云台→底盘）==========
+    BoardComm::gimbal_to_chassis.Init();
+    BoardComm::chassis_to_gimbal.Init();
 
     InitFlag = true;
 }

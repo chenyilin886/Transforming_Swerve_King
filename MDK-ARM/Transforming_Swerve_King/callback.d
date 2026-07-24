@@ -792,4 +792,5 @@
   ..\Task\..\BSP\Remote\..\..\APP\..\Algorithm\PID.hpp \
   ..\Task\..\BSP\Remote\..\..\APP\..\Algorithm\..\BSP\stdxxx.hpp \
   ..\Task\..\BSP\Remote\..\..\APP\..\Algorithm\Tools.hpp \
-  ..\Task\..\APP\Vofa.hpp
+  ..\Task\..\APP\Vofa.hpp ..\Task\..\APP\Communication\BoardComm.hpp \
+  ..\BSP\..\BSP\Common\StateWatch\state_watch.hpp

@@ -27,6 +27,7 @@
 /* USER CODE BEGIN Includes */
 #include "ChassisTask.hpp"
 #include "Init.hpp"
+// BoardComm 模块在 CommTask.cpp 中实现，C 文件只需声明函数原型
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -62,6 +63,13 @@ const osThreadAttr_t chassisTask_attributes = {
   .stack_size = 512 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
+/* Definitions for CommTask */
+osThreadId_t CommTaskHandle;
+const osThreadAttr_t CommTask_attributes = {
+  .name = "CommTask",
+  .stack_size = 512 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -70,6 +78,7 @@ const osThreadAttr_t chassisTask_attributes = {
 
 void StartDefaultTask(void *argument);
 void ChassisTask(void *argument);
+void commTask(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -105,6 +114,9 @@ void MX_FREERTOS_Init(void) {
 
   /* creation of chassisTask */
   chassisTaskHandle = osThreadNew(ChassisTask, NULL, &chassisTask_attributes);
+
+  /* creation of CommTask */
+  CommTaskHandle = osThreadNew(commTask, NULL, &CommTask_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -144,22 +156,48 @@ void StartDefaultTask(void *argument)
 void ChassisTask(void *argument)
 {
   /* USER CODE BEGIN ChassisTask */
-  /* 启动延时：等待系统稳�? */
+  /* 启动延时：等待系统稳�?? */
   osDelay(500);
   
   /* Infinite loop */
   for(;;)
   {
-    /* 底盘控制任务�?3508 速度�? + MG4005 串级 PID */
+    /* 底盘控制任务�??3508 速度�?? + MG4005 串级 PID */
     Chassis_Task_Loop();
     
-    /* 刷新调试变量：便�? Keil Watch 观察 */
+    /* 刷新调试变量：便�?? Keil Watch 观察 */
     Chassis_DebugUpdate();
     
     /* 1ms 周期，匹配电机反馈刷新率 */
     osDelay(1);
   }
   /* USER CODE END ChassisTask */
+}
+
+/* USER CODE BEGIN Header_commTask */
+/**
+* @brief Function implementing the CommTask thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_commTask */
+void commTask(void *argument)
+{
+  /* USER CODE BEGIN commTask */
+  /* 启动延时：等待系统稳定 */
+  osDelay(100);
+
+  /* Infinite loop */
+  for(;;)
+  {
+    /* 板间通信更新：调用 C++ 接口函数 */
+    extern void CommTask_Update(void);
+    CommTask_Update();
+
+    /* 1ms 周期，与 CAN 接收中断同步 */
+    osDelay(1);
+  }
+  /* USER CODE END commTask */
 }
 
 /* Private application code --------------------------------------------------*/

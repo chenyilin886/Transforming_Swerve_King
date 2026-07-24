@@ -790,4 +790,5 @@
   ..\APP\..\BSP\Remote\..\..\APP\..\Algorithm\PID.hpp \
   ..\APP\..\BSP\Remote\..\..\APP\..\Algorithm\..\BSP\stdxxx.hpp \
   ..\APP\..\BSP\Remote\..\..\APP\..\Algorithm\Tools.hpp \
-  ..\APP\Variable.hpp
+  ..\APP\Variable.hpp ..\APP\Communication\BoardComm.hpp \
+  ..\BSP\..\BSP\Common\StateWatch\state_watch.hpp

@@ -6,14 +6,15 @@
  * 当 CAN FIFO 收到报文时，HAL 调用此处的回调，
  * 回调内调用 can_device.receive() 读取帧并直接分发到各电机 Parse()。
  *
- * Day1 阶段：仅处理 CAN1（驱动电机+舵向电机均挂在 CAN1）。
- * CAN2 预留接口，后续阶段接入板间通信。
+ * CAN1：驱动电机 M3508 + 舵向电机 MG4005
+ * CAN2：板间通信（云台→底盘 0x205/0x206）
  */
 #include "../HAL/CAN/can_hal.hpp"
 #include "../BSP/Motor/Dji/DjiMotor.hpp"
 #include "../BSP/Motor/Lk/Lk_motor.hpp"
 #include "../BSP/Remote/DR16.hpp"
 #include "../APP/Vofa.hpp"
+#include "../APP/Communication/BoardComm.hpp"
 
 extern "C" {
 extern CAN_HandleTypeDef hcan1;
@@ -45,9 +46,12 @@ extern "C" void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 }
 
 /**
- * @brief CAN2 FIFO1 接收中断回调（预留）
+ * @brief CAN2 FIFO1 接收中断回调
  *
- * Day1 暂不使用 CAN2，后续阶段接入板间通信/超级电容。
+ * 处理云台→底盘板间通信数据（CAN ID: 0x205/0x206）
+ * 数据流：
+ *   云台 → CAN2 (0x205/0x206) → BoardComm::Gimbal_to_Chassis::HandleCANMessage
+ *     → 解析遥控器通道、云台角度、控制模式
  */
 extern "C" void HAL_CAN_RxFifo1MsgPendingCallback(CAN_HandleTypeDef *hcan)
 {
@@ -62,7 +66,16 @@ extern "C" void HAL_CAN_RxFifo1MsgPendingCallback(CAN_HandleTypeDef *hcan)
             {
                 break;
             }
-            // 后续阶段在此分发：板间通信、超级电容等
+
+            // ========== 板间通信接收（云台→底盘）==========
+            // CAN ID: 0x205 (帧1), 0x206 (帧2)
+            if (rx_frame2.id == CAN_G2C_FRAME1_ID ||
+                rx_frame2.id == CAN_G2C_FRAME2_ID)
+            {
+                BoardComm::gimbal_to_chassis.HandleCANMessage(rx_frame2.id, rx_frame2.data);
+            }
+
+            // 后续可在此添加：超级电容、视觉模块等CAN2设备接收
         }
     }
 }

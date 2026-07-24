@@ -250,6 +250,14 @@ void Kinematics_t::NearestTransposition()
 {
     for (int i = 0; i < 4; i++)
     {
+        // 【修复】速度为0时跳过就近转位处理
+        // 原因：速度过小保护已设置tar_angle=cur_angle，不应再修改
+        // 避免归中时4005异常转动
+        if (fabsf(Wheel_Data.tar_speed[i]) < 0.1f)  // 速度死区
+        {
+            continue;  // 保持tar_angle不变，直接跳过
+        }
+
         // 计算目标角度（弧度）
         float tar_angle_rad = deg2rad(Steer_Data.tar_angle[i]);
 

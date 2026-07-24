@@ -794,4 +794,5 @@
   ..\Task\..\Algorithm\Kinematics.hpp ..\Task\..\BSP\Remote\DR16.hpp \
   ..\Core\Inc\usart.h ..\Task\..\BSP\Remote\..\..\APP\Variable.hpp \
   ..\Task\..\APP\RemoteControl.hpp ..\Task\..\APP\..\BSP\stdxxx.hpp \
-  ..\Task\..\APP\Vofa.hpp
+  ..\Task\..\APP\Vofa.hpp ..\Task\..\APP\Communication\BoardComm.hpp \
+  ..\BSP\..\BSP\Common\StateWatch\state_watch.hpp

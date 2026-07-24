@@ -72,6 +72,9 @@ typedef struct
 
     float final_4005_Out[4];// 4 个 MG4005 最终输出力矩（原始值 -2048~2048）
 
+    float torque_Nm[4];     // 4 个 MG4005 实际反馈扭矩（Nm），范围约 -0.24~0.24
+                            // Watch 中可观察，来自 Motor4005.getTorque()
+
     float angle_diff[4];    // 4 个舵向角度差（度），范围 [-180, 180]，用于观察最短路径
 
     uint8_t Steer_Enable;   // 舵向使能标志，0=禁用（零力矩），1=使能（PID 控制）
@@ -107,6 +110,80 @@ extern PID pid_angle_Steer[4];
 // ===== MG4005 速度环 PID 参数（Watch 可在线调参）=====
 extern Kpid_t Kpid_4005_vel;
 extern PID pid_vel_Steer[4];
+
+// ===== 底盘跟随参数（统一管理）【新增】=====
+/**
+ * @brief 底盘跟随参数结构体
+ *
+ * 功能：统一管理底盘跟随控制的所有参数
+ * 包含：PID参数、死区阈值、最大速度、PID实例参数
+ *
+ * 调试方法（Watch在线调参）：
+ * 1. 观察跟随效果：
+ *    - 如果底盘无法完全对齐云台（有稳态误差）→ 增大 ki（从0.1开始）
+ *    - 如果底盘来回摆动（有震荡）→ 增大 kd（从0.5开始）
+ *    - 如果跟随速度太慢 → 增大 kp
+ * 
+ * 2. Watch观察变量：
+ *    - ChassisFollow_Params.kp/ki/kd：PID参数
+ *    - ChassisFollow_Params.dead_zone：死区阈值
+ *    - ChassisFollow_Params.max_vw：最大旋转速度
+ *    - pid_chassis_follow.pid.p/i/d：P/I/D各项输出
+ *    - pid_chassis_follow.pid.cout：PID总输出
+ *    - pid_chassis_follow.pid.i_accum：积分累积器
+ *
+ * 参数说明：
+ * - kp：比例系数，控制响应速度（推荐：1.0~5.0）
+ * - ki：积分系数，消除稳态误差（推荐：0.0~0.5，初始为0）
+ * - kd：微分系数，抑制震荡（推荐：0.0~2.0，初始为0）
+ * - dead_zone：死区阈值（推荐：0.02~0.10 rad，约1°~6°）
+ * - max_vw：最大旋转速度（推荐：4.0~10.0 rad/s）
+ * - Break_I：积分隔离阈值（推荐：0.1 rad，约6°）
+ * - MixI：积分限幅（推荐：2.0）
+ */
+typedef struct
+{
+    // ===== PID参数 =====
+    float kp;              // 比例系数，控制响应速度
+                           // 推荐值：3.0（角度误差1 rad → 旋转速度3 rad/s）
+                           // 调参方法：从1.0开始，逐步增加直到响应满意
+    
+    float ki;              // 积分系数，消除稳态误差
+                           // 初始值：0.0（先验证P控制，再添加I项）
+                           // 添加时机：如果底盘无法完全对齐云台（有稳态误差）
+                           // 典型值：0.1~0.5
+    
+    float kd;              // 微分系数，抑制震荡
+                           // 初始值：0.0（先验证P控制，再添加D项）
+                           // 添加时机：如果底盘来回摆动（有震荡）
+                           // 典型值：0.5~2.0
+    
+    // ===== 控制参数 =====
+    float dead_zone;       // 跟随角度死区阈值（rad）
+                           // 推荐值：0.05 rad（约3°）
+                           // 物理意义：角度误差小于此值时，底盘停止旋转
+                           // 作用：避免零位附近的抖动，提高稳定性
+                           // 调参范围：0.02~0.10 rad（1°~6°）
+    
+    float max_vw;          // 跟随模式最大旋转速度（rad/s）
+                           // 推荐值：6.0（约360°/s）
+                           // 物理意义：限制底盘旋转速度，防止过快旋转
+                           // 调参范围：4.0~10.0 rad/s（约230°~570°/s）
+    
+    // ===== PID实例参数 =====
+    float Break_I;         // 积分隔离阈值（rad）
+                           // 推荐值：0.1 rad（约6°）
+                           // 物理意义：角度误差小于此值时才积分
+                           // 作用：防止大误差时积分饱和
+    
+    float MixI;            // 积分限幅
+                           // 推荐值：2.0
+                           // 物理意义：限制积分输出范围
+                           // 作用：防止积分项过大导致超调
+} ChassisFollow_Params_t;
+
+extern ChassisFollow_Params_t ChassisFollow_Params;  // 跟随参数实例
+extern PID pid_chassis_follow;                         // 跟随PID实例
 
 // ===== 轮向电机数据（3508）=====
 extern Wheel_Data_t Wheel_Data;
@@ -219,6 +296,8 @@ extern Remote_Data_t Remote_Data;
  * - max_vy：最大横移速度（m/s）
  * - max_vw：最大旋转速度（rad/s）
  * - dead_zone：摇杆死区（0.0~0.1），消除摇杆漂移
+ *
+ * 注意：底盘跟随参数已独立为 ChassisFollow_Params_t
  */
 typedef struct
 {
@@ -293,3 +372,70 @@ typedef struct
 } Ramp_Params_t;
 
 extern Ramp_Params_t Ramp_Params;
+
+// ===== 板间通信调试变量【新增】=====
+/**
+ * @brief 板间通信调试数据结构体
+ *
+ * 包含云台-底盘板间通信的所有调试数据。
+ * 在 Watch 中添加 BoardComm_Data 可观察通信状态和数据。
+ *
+ * 数据流：
+ *   云台 → CAN2 (0x205/0x206) → Gimbal_to_Chassis → BoardComm_Data
+ *   裁判系统 → Chassis_to_Gimbal → CAN2 (0x207/0x208) → 云台
+ *
+ * 接收数据（云台→底盘）：
+ * - LX/LY：遥控器右摇杆（0-220，中值110）
+ * - Rotating_vel：小陀螺速度
+ * - Yaw_encoder_angle_err：云台-底盘角度误差（rad）
+ * - chassis_mode：底盘模式位域
+ * - friction_enabled：摩擦轮使能
+ * - Vision：视觉状态
+ *
+ * 连接状态：
+ * - online：云台在线状态
+ * - last_frame_time：最后接收时间戳
+ * - frame_timeout_cnt：超时计数
+ *
+ * 发送数据（底盘→云台）：
+ * - booster_now_heat：当前热量
+ * - booster_heat_max：热量上限
+ * - booster_heat_cd：冷却时间
+ * - launch_speed：发射速度
+ *
+ * CAN统计：
+ * - rx_frame1_cnt/rx_frame2_cnt：接收帧计数
+ * - tx_frame_cnt：发送计数
+ * - error_cnt：错误计数
+ */
+typedef struct
+{
+    // ===== 接收数据（云台→底盘）=====
+    uint8_t LX;                        // 右摇杆X（0-220，中值110）
+    uint8_t LY;                        // 右摇杆Y（0-220，中值110）
+    uint8_t Rotating_vel;              // 小陀螺速度
+    int8_t wheel;                      // 拨轮值（-127~127，中值0）
+    float Yaw_encoder_angle_err;       // 云台-底盘角度误差（rad）
+    uint8_t chassis_mode;              // 底盘模式位域
+    uint8_t friction_enabled;          // 摩擦轮使能
+    uint8_t Vision;                    // 视觉状态
+
+    // ===== 连接状态 =====
+    bool online;                       // 云台在线状态
+    uint32_t last_frame_time;          // 最后接收时间戳（ms）
+    uint32_t frame_timeout_cnt;        // 超时计数
+
+    // ===== 发送数据（底盘→云台）=====
+    uint16_t booster_now_heat;         // 当前热量
+    uint16_t booster_heat_max;         // 热量上限
+    uint16_t booster_heat_cd;          // 冷却时间
+    float launch_speed;                // 发射速度（m/s）
+
+    // ===== CAN统计 =====
+    uint32_t rx_frame1_cnt;            // 接收帧1计数
+    uint32_t rx_frame2_cnt;            // 接收帧2计数
+    uint32_t tx_frame_cnt;             // 发送计数
+    uint32_t error_cnt;                // 错误计数
+} BoardCommDebug_t;
+
+extern BoardCommDebug_t BoardComm_Data;

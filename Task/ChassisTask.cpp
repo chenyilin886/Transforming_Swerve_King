@@ -49,6 +49,15 @@
  * - 如果不同步，角度误差 = 0 - 180 = -180°，电机全力矩转向 0° → 疯转
  * - 同步后 tar_angle = 180°，角度误差 = 0，电机保持不动
  *
+ * ===== 板间通信（云台→底盘）【新增】=====
+ *
+ * 数据流：
+ *   云台 → CAN2 (0x205/0x206) → BoardComm::gimbal_to_chassis
+ *     → getLX/getLY/getRotatingVel → 速度映射
+ *
+ * 安全保护：
+ * - 云台离线时：isConnectOnline() 返回 false，速度输出归零
+ *
  * ===== 调试方法（Keil Watch） =====
  *
  * 轮向电机：
@@ -64,6 +73,10 @@
  * - 观察 Steer_Data.Steer_InitSync 是否已同步
  * - 修改 Kpid_4005_angle.kp 在线调角度环
  * - 修改 Kpid_4005_vel.kp 在线调速度环
+ *
+ * 板间通信：
+ * - 观察 BoardComm_Data.LX/LY 云台遥控器数据
+ * - 观察 BoardComm_Data.online 云台在线状态
  */
 #include "ChassisTask.hpp"
 #include "../APP/Variable.hpp"
@@ -75,6 +88,7 @@
 #include "../BSP/Remote/DR16.hpp"
 #include "../APP/RemoteControl.hpp"
 #include "../APP/Vofa.hpp"
+#include "../APP/Communication/BoardComm.hpp"
 
 /**
  * ===== 底盘状态机【新增】=====
@@ -108,18 +122,43 @@
  */
 static void ChassisState_Update(void)
 {
-    // 双下急停判定：DR16 在线 且 左右开关均处于"下"位置
-    // DR16 拨码开关编码：1=上, 2=下, 3=中, 0=未知
-    // 遥控器离线时不进入 STOP（保留原有离线保护语义）
-    if (DR16.IsOnline() &&
-        Remote_Data.switch_left == 2 &&
-        Remote_Data.switch_right == 2)
+    // ========== 急停判定逻辑（多数据源）==========
+    // 数据源优先级：
+    //   1. 云台遥控器（板间通信）- 比赛时主用
+    //   2. 本地 DR16 遥控器 - 单独调试时使用
+    // 只要有一个触发急停，就进入 STOP 状态
+
+    bool estop_triggered = false;
+
+    // ========== 检查云台急停信号 ==========
+    if (BoardComm::gimbal_to_chassis.isConnectOnline())
+    {
+        // 云台在线：检查云台发送的急停标志
+        if (BoardComm::gimbal_to_chassis.getStop())
+        {
+            estop_triggered = true;  // 云台触发急停
+        }
+    }
+
+    // ========== 检查本地 DR16 急停信号 ==========
+    if (DR16.IsOnline())
+    {
+        // 本地遥控器在线：检查左右开关是否都拨到下方（DOWN=2）
+        // DR16 拨码开关编码：1=上, 2=下, 3=中, 0=未知
+        if (Remote_Data.switch_left == 2 && Remote_Data.switch_right == 2)
+        {
+            estop_triggered = true;  // 本地遥控器触发急停
+        }
+    }
+
+    // ========== 状态裁决 ==========
+    if (estop_triggered)
     {
         ChassisState_Data.state = CHASSIS_STOP;
     }
     else
     {
-        // 退出双下即恢复遥控器控制
+        // 退出急停即恢复遥控器控制
         ChassisState_Data.state = CHASSIS_REMOTE;
     }
 }
@@ -245,6 +284,9 @@ static void Steer_Task_Loop(void)
 
         // MG4005 反馈速度（rpm）
         Steer_Data.cur_speed[i] = BSP::Motor::LK::Motor4005.getVelocityRpm(i + 1);
+
+        // MG4005 反馈实际扭矩（Nm），用于 Watch 观察与负载监控
+        Steer_Data.torque_Nm[i] = BSP::Motor::LK::Motor4005.getTorque(i + 1);
     }
 
     // 2. 更新电机在线状态
@@ -366,13 +408,24 @@ static void Steer_Task_Loop(void)
     // 7. 速度环 PID（内环，增量式）
     for (int i = 0; i < 4; i++)
     {
-        pid_vel_Steer[i].GetPidInc(
-            Kpid_4005_vel,
-            Steer_Data.tar_speed[i],
-            Steer_Data.cur_speed[i],
-            2048.0f);
+        // 【修复】速度为0时清除PID累积值，避免残留导致异常转动
+        // 原因：增量式PID输出是历史累积值，不主动清零会导致残留输出
+        // 效果：遥控器归中时，4005保持静止，不会乱转
+        if (fabsf(Steer_Data.tar_speed[i]) < 0.1f)  // 速度死区
+        {
+            pid_vel_Steer[i].clearPID();
+            Steer_Data.final_4005_Out[i] = 0;
+        }
+        else
+        {
+            pid_vel_Steer[i].GetPidInc(
+                Kpid_4005_vel,
+                Steer_Data.tar_speed[i],
+                Steer_Data.cur_speed[i],
+                2048.0f);
 
-        Steer_Data.final_4005_Out[i] = pid_vel_Steer[i].GetCout();
+            Steer_Data.final_4005_Out[i] = pid_vel_Steer[i].GetCout();
+        }
     }
 
     // 8. 批量 CAN 力矩下发
@@ -417,6 +470,11 @@ static void Steer_Task_Loop(void)
  */
 extern "C" void Chassis_Task_Loop(void)
 {
+    // ========== 板间通信更新【已移至 CommTask】==========
+    // 周期检查云台连接状态，更新调试变量
+    // 调用频率：1kHz
+    // BoardComm::gimbal_to_chassis.Update();  // 已在 freertos.c 的 CommTask 中调用
+
     // ===== VOFA串口发送【关键修复：移到函数开头】=====
     // 【为什么必须放在这里】
     // 原代码将VOFA发送放在函数底部，但前面有多个安全保护分支直接return：
@@ -577,15 +635,34 @@ extern "C" void Chassis_Task_Loop(void)
         Wheel_Data.final_3508_Out[i] = pid_vel_Wheel[i].GetCout();
     }
 
-    // 4. CAN 电流下发到 3508
-    for (int i = 0; i < 4; i++)
-    {
-        BSP::Motor::Dji::Motor3508.setCAN(
-            Tools.clamp(Wheel_Data.final_3508_Out[i], 16384, -16384),
-            i + 1);
-    }
-    BSP::Motor::Dji::Motor3508.sendCAN();
+    // 4. CAN 电流下发到 3508（500Hz降频）
+    //    使用计数器实现：每2次循环发送1次CAN
+    //    PID控制仍为1kHz，只是CAN发送频率降低
+    static uint8_t can_send_counter = 0;
+    can_send_counter++;
 
-    // 5. MG4005 舵向串级 PID 控制
-    Steer_Task_Loop();
+    if (can_send_counter >= 2)  // 每2帧发送1次 → 500Hz
+    {
+        can_send_counter = 0;  // 重置计数器
+
+        // 组装并发送CAN帧
+        for (int i = 0; i < 4; i++)
+        {
+            BSP::Motor::Dji::Motor3508.setCAN(
+                Tools.clamp(Wheel_Data.final_3508_Out[i], 16384, -16384),
+                i + 1);
+        }
+        BSP::Motor::Dji::Motor3508.sendCAN();
+    }
+
+    // 5. MG4005 舵向串级 PID 控制（500Hz降频）
+    //    MG4005 内部也使用计数器降频，保持与3508一致
+    static uint8_t mg4005_send_counter = 0;
+    mg4005_send_counter++;
+
+    if (mg4005_send_counter >= 2)  // 每2帧发送1次 → 500Hz
+    {
+        mg4005_send_counter = 0;  // 重置计数器
+        Steer_Task_Loop();
+    }
 }

@@ -344,7 +344,7 @@ namespace Alg::CalculationBase
             {
                 Vx = GetSpeedGain() * (GetSignal_x() *  cosf(GetPhase()) + GetSignal_y() * sinf(GetPhase()));
                 Vy = GetSpeedGain() * (GetSignal_x() * -sinf(GetPhase()) + GetSignal_y() * cosf(GetPhase()));
-                Vw = GetRotationalGain() * GetSignal_w();
+                Vw = Get() * GetSignal_w();
             }
 
             /**

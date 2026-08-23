@@ -52,7 +52,7 @@
  *
  * 适配当前项目：
  * - 角度单位：度（当前项目使用度，旧工程使用弧度）
- * - 速度单位：rpm（当前项目使用 rpm）
+ * - 速度单位：减速箱输出轴 rpm（与轮端转速一致）
  * - 使用 Tools.NormalizeAngle() 和 Tools.MinAnglePath()
  * - 使用 Kinematics_Params 结构体
  * - 使用 Wheel_Data 和 Steer_Data 结构体
@@ -75,7 +75,7 @@ class Kinematics_t
      * 1. 计算各轮速度分量（考虑平移和旋转）
      * 2. 计算各轮速度模值和方向角度
      * 3. 执行就近转位处理（避免舵轮转过 180° 以上）
-     * 4. 输出到 Wheel_Data.tar_speed 和 Steer_Data.tar_angle
+     * 4. 按额定输出轴转速统一缩放，再输出目标速度和角度
      *
      * 核心公式（继承旧工程）：
      * - tmp_velocity_x[i] = vx - vw * R * sin(Wheel_Azimuth[i])
@@ -109,7 +109,7 @@ class Kinematics_t
      *
      * 使用场景：
      * - 电机反馈 → 运动学解算 → 底盘实际速度
-     * - 用于反馈控制、速度闭环
+     * - 使用3508输出轴转速和舵向物理方向重建底盘速度
      *
      * @note 调用频率：1kHz，在 ChassisTask.cpp 中调用
      * @note 使用 Steer_Data.real_angle（真实角度，已校准）

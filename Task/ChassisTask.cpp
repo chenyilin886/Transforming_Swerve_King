@@ -202,6 +202,7 @@ static void ChassisState_StopHandle(void)
     {
         pid_vel_Wheel[i].clearPID();   // 3508 速度环
         pid_vel_Steer[i].clearPID();   // MG4005 速度环
+        Ramp_Params.last_tar_speed[i] = 0.0f;
     }
 
     // 3. 3508 发零电流帧（触发 C620 电调反馈上报）
@@ -395,12 +396,12 @@ static void Steer_Task_Loop(void)
         Steer_Data.angle_diff[i] = Tools.MinAnglePath(target_norm, Steer_Data.cur_angle[i]);
 
         // 角度环位置式 PID
-        // 输出为目标速度（rpm），限幅 ±300 rpm
+        // 输出为目标速度（rpm），限幅由 Steer_Data.max_steer_speed 控制（Watch 可在线修改）
         pid_angle_Steer[i].GetPidPos(
             Kpid_4005_angle,
             target_processed,
             Steer_Data.cur_angle[i],
-            300.0f);
+            Steer_Data.max_steer_speed);
 
         Steer_Data.tar_speed[i] = pid_angle_Steer[i].GetCout();
     }
@@ -422,7 +423,7 @@ static void Steer_Task_Loop(void)
                 Kpid_4005_vel,
                 Steer_Data.tar_speed[i],
                 Steer_Data.cur_speed[i],
-                2048.0f);
+                16384.0f);
 
             Steer_Data.final_4005_Out[i] = pid_vel_Steer[i].GetCout();
         }
@@ -441,7 +442,7 @@ static void Steer_Task_Loop(void)
         }
         else
         {
-            torque_array[i] = (int16_t)Tools.clamp(Steer_Data.final_4005_Out[i], 2048, -2048);
+            torque_array[i] = (int16_t)Tools.clamp(Steer_Data.final_4005_Out[i], 16384, -16384);
         }
     }
     BSP::Motor::LK::Motor4005.ctrl_Multi(torque_array);
@@ -493,19 +494,20 @@ extern "C" void Chassis_Task_Loop(void)
     {
         vofa_counter = 0;  // 重置计数器
 
-        // 发送3508电机3和4的目标与反馈速度
-        // Channel 0: 电机3目标速度（rpm）
-        // Channel 1: 电机3实际速度（rpm）
-        // Channel 2: 电机4目标速度（rpm）
-        // Channel 3: 电机4实际速度（rpm）
-        // Channel 4-5: 预留
+        // 发送底盘ID1电机的目标与反馈值
+        // Channel 0: 3508 ID1 目标速度（rpm）
+        // Channel 1: 3508 ID1 实际速度（rpm）
+        // Channel 2: 4005 ID1 目标角度（°）
+        // Channel 3: 4005 ID1 实际角度（°）
+        // Channel 4: 4005 ID1 目标速度（rpm）
+        // Channel 5: 4005 ID1 实际速度（rpm）
         APP::Vofa.Send6Floats(
-            Wheel_Data.tar_speed[2],                       // Channel 0: 3508电机3目标速度（rpm）
-            BSP::Motor::Dji::Motor3508.getVelocityRpm(3),  // Channel 1: 3508电机3实际速度（rpm）
-            Steer_Data.tar_angle[2],                       // Channel 2: 4005电机3目标角度（°）
-            Steer_Data.cur_angle[2],                       // Channel 3: 4005电机3实际角度（°）
-            Steer_Data.tar_angle[3],                       // Channel 4: 4005电机4目标角度（°）
-            Steer_Data.cur_angle[3]                        // Channel 5: 4005电机4实际角度（°）
+            Wheel_Data.tar_speed[0],                        // Channel 0: 3508 ID1 目标速度（rpm）
+            BSP::Motor::Dji::Motor3508.getVelocityRpm(1),   // Channel 1: 3508 ID1 实际速度（rpm）
+            Steer_Data.tar_angle[0],                        // Channel 2: 4005 ID1 目标角度（°）
+            Steer_Data.cur_angle[0],                        // Channel 3: 4005 ID1 实际角度（°）
+            Steer_Data.tar_speed[0],                        // Channel 4: 4005 ID1 目标速度（rpm）
+            Steer_Data.cur_speed[0]                         // Channel 5: 4005 ID1 实际速度（rpm）
         );
     }
 
@@ -546,6 +548,7 @@ extern "C" void Chassis_Task_Loop(void)
         {
             pid_vel_Wheel[i].clearPID();
             Wheel_Data.final_3508_Out[i] = 0;
+            Ramp_Params.last_tar_speed[i] = 0.0f;
         }
 
         // MG4005 仍然调用 Steer_Task_Loop（内部有自己的使能保护）
@@ -562,6 +565,7 @@ extern "C" void Chassis_Task_Loop(void)
         {
             pid_vel_Wheel[i].clearPID();
             Wheel_Data.final_3508_Out[i] = 0;
+            Ramp_Params.last_tar_speed[i] = 0.0f;
         }
 
         // 3508 零电流
@@ -594,7 +598,7 @@ extern "C" void Chassis_Task_Loop(void)
         // ===== 步骤1：斜坡规划（限制目标速度变化率）=====
         float target = Wheel_Data.tar_speed[i];           // 原始目标（可能突变）
         float last = Ramp_Params.last_tar_speed[i];       // 上次目标（上次斜坡输出）
-        float max_delta = Ramp_Params.max_rate * Ramp_Params.control_period;  // 每帧最大变化
+        float max_delta = fabsf(Ramp_Params.max_rate) * Ramp_Params.control_period;
 
         // 计算目标变化量
         float delta = target - last;

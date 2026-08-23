@@ -24,6 +24,13 @@
 namespace BSP::Motor::Dji
 {
 
+// M3508 official output-shaft parameters (M3508 + C620, 24 V).
+// Keep these values as the single source of truth for chassis unit conversion.
+static constexpr double GM3508_REDUCTION_RATIO = 3591.0 / 187.0;
+static constexpr double GM3508_OUTPUT_TORQUE_CONSTANT_NM_PER_A = 0.3;
+static constexpr double GM3508_RATED_OUTPUT_SPEED_RPM = 469.0;
+static constexpr double GM3508_NO_LOAD_OUTPUT_SPEED_RPM = 482.0;
+
 /**
  * @brief DJI 电机系列共用的换算参数
  *
@@ -32,7 +39,7 @@ namespace BSP::Motor::Dji
 struct Parameters
 {
     double reduction_ratio;      // 减速比
-    double torque_constant;      // 力矩常数，单位 Nm/A
+    double torque_constant;      // 电机转子侧力矩常数，单位 Nm/A
     double feedback_current_max; // 反馈值对应的最大电流（原始值）
     double current_max;          // 实际最大电流，单位 A
     double encoder_resolution;   // 编码器每圈分辨率（8192）
@@ -210,15 +217,25 @@ class DjiMotorBase : public MotorBase<N>
 /**
  * @brief GM3508 电机参数预设
  *
- * M3508 + C620 电调，减速比 1.0（反馈为转子速度），
- * 力矩常数 0.3 Nm/A，最大电流 20A，编码器分辨率 8192。
+ * M3508 + C620 电调，减速比 3591/187。
+ * getVelocityRpm() 返回减速箱输出轴转速；getTorque() 返回输出轴估算力矩。
+ * 官方输出轴等效力矩常数 0.3 Nm/A，最大电流按 20A 换算。
  */
 template <uint8_t N>
 class GM3508 : public DjiMotorBase<N>
 {
   public:
     GM3508(uint16_t Init_id, const uint8_t (&recv_idxs)[N], uint32_t send_idxs)
-        : DjiMotorBase<N>(Init_id, recv_idxs, send_idxs, Parameters(1.0, 0.3 / 1.0, 16384, 20, 8192))
+        : DjiMotorBase<N>(
+              Init_id,
+              recv_idxs,
+              send_idxs,
+              Parameters(
+                  GM3508_REDUCTION_RATIO,
+                  GM3508_OUTPUT_TORQUE_CONSTANT_NM_PER_A / GM3508_REDUCTION_RATIO,
+                  16384,
+                  20,
+                  8192))
     {
     }
 };

@@ -88,7 +88,7 @@ struct __attribute__((packed)) Direction_t
     uint8_t LX;                     // 右摇杆X通道（0-220，中值110）
     uint8_t LY;                     // 右摇杆Y通道（0-220，中值110）
     uint8_t Rotating_vel;           // 小陀螺速度（0-220，中值110）
-    float Yaw_encoder_angle_err;    // 云台-底盘角度误差（rad）
+    float Yaw_encoder_angle_err;    // gimbal yaw encoder raw angle (rad), legacy field name
     uint8_t target_offset_angle;    // 目标偏角（预留）
     int8_t wheel;                   // 拨轮值（-127~127，中值0）
 };
@@ -282,6 +282,11 @@ private:
      * @brief 处理接收数据
      */
     void ProcessReceivedData();
+
+    /**
+     * @brief Calculate chassis follow yaw error from gimbal yaw encoder raw angle.
+     */
+    float CalcYawEncoderAngleErr();
 
     /**
      * @brief 重置接收缓冲

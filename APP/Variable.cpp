@@ -11,7 +11,7 @@
 // ===== 3508 速度环 PID 参数 =====
 // 初始参数：kp=10, ki=0, kd=0（增量式 PID）
 // Watch 中可直接修改 Kpid_3508_vel.kp/ki/kd 进行在线调参
-Kpid_t Kpid_3508_vel(4, 0, 0);
+Kpid_t Kpid_3508_vel(0, 0, 0);//160
 
 // 4 个轮速度环 PID 实例（增量式）
 // 增量式 PID 不需要积分隔离和积分限幅（积分项只依赖当前误差）
@@ -97,13 +97,16 @@ PID pid_vel_Steer[4] = {
 //
 ChassisFollow_Params_t ChassisFollow_Params = {
     // ===== PID参数 =====
-    .kp = 60.0f,              // 比例系数（推荐初始值）
+    .kp = 7.0f,              // 比例系数（初始为3.0）, // 比例系数
     .ki = 0.0f,              // 积分系数（初始为0）
     .kd = 0.0f,              // 微分系数（初始为0）
     
     // ===== 控制参数 =====
-    .dead_zone = 0.1f,      // 死区阈值（约4°）
-    .max_vw = 20.0f,          // 最大旋转速度（约360°/s）
+    .dead_zone = 0.05f,      // 死区阈值（约3°）
+    .max_vw = 8.0f, // 最大旋转速度
+    .yaw_encoder_offset = 0.1f,       // tune in Watch when gimbal/chassis forward are aligned
+    .yaw_encoder_direction = 1.0f,    // set to -1 if follow rotates away from zero
+    .yaw_target_offset = 0.0f,        // 0: chassis forward aligns with gimbal forward
     
     // ===== PID实例参数 =====
     .Break_I = 0.08f,         // 积分隔离阈值
@@ -156,8 +159,8 @@ Steer_Data_t Steer_Data = {
     // ===== 零位校准参数（固化）=====
     // 用户提供的 offset 值（度）
     // encoder_angle - offset = real_angle
-    // 更新日期：2026-07-21
-    .offset = {169.151001f, 350.826416f, 266.973267f, 104.051514f},
+    // 更新日期：2026-08-18
+    .offset = {154.094238f, 33.4039307f, 95.4437256f, 217.331543f},
     
     // 真实角度、编码器角度初始化为 0（运行时计算）
     .real_angle = {0, 0, 0, 0},
@@ -166,7 +169,8 @@ Steer_Data_t Steer_Data = {
     // 校准状态：已校准（固化）
     .Calib_Enable = 0,     // 不需要重新校准
     .Calib_Status = 1,     // 已校准
-    .Calib_Step = 0        // 校准完成
+    .Calib_Step = 0,       // 校准完成
+    .max_steer_speed = 600.0f
 };
 
 // ===== 运动学参数 =====
@@ -192,9 +196,11 @@ Kinematics_Params_t Kinematics_Params = {
         -3.0f * M_PI / 4.0f,// 轮3：-135°（左后方）
         -M_PI / 4.0f        // 轮4：-45°（右后方）
     },
-    .Phase = {0.0299999993f, 0.0f, -0.0599999987f, 0.0f},  // 相位补偿（2026-07-21 标定）
-    .SpeedGain = 2.0f,      // 速度增益系数
-    .RotationalGain = 2.0f  // 旋转增益系数
+    .Phase = {-0.0285f, -0.04f, 0.0f, -0.01f},  // 相位补偿（2026-07-21 标定）
+    .SpeedGain = 1.0f,      // 速度增益系数
+    .RotationalGain = 1.0f, // 旋转增益系数
+    .MaxWheelSpeedRpm = 250.0f,
+    .Wheel_Direction = {1.0f, 1.0f, -1.0f, -1.0f}  // 轮3、4反转（2026-08-18 标定）
 };
 
 // ===== 遥控器数据（DR16）=====
@@ -207,9 +213,9 @@ Remote_Data_t Remote_Data = {0};
 // Watch 中可修改 Remote_Params 的参数
 // 注意：底盘跟随参数已独立为 ChassisFollow_Params
 Remote_Params_t Remote_Params = {
-    .max_vx = 20.0f,         // 最大前进速度
-    .max_vy = 20.0f,         // 最大横移速度
-    .max_vw = 80.0f,         // 最大旋转速度
+    .max_vx = 20.0f * 2.0f / static_cast<float>(BSP::Motor::Dji::GM3508_REDUCTION_RATIO), // 最大前进速度
+    .max_vy = 20.0f * 2.0f / static_cast<float>(BSP::Motor::Dji::GM3508_REDUCTION_RATIO), // 最大横移速度
+    .max_vw = 80.0f * 2.0f / static_cast<float>(BSP::Motor::Dji::GM3508_REDUCTION_RATIO), // 最大旋转速度
     .dead_zone = 0.05f       // 摇杆死区 5%
 };
 
@@ -235,7 +241,7 @@ ChassisState_Data_t ChassisState_Data = {
 // max_delta_per_frame = max_rate * control_period = 1000 * 0.001 = 1 rpm
 // 每帧最多改变1 rpm，1秒内最多改变1000 rpm
 Ramp_Params_t Ramp_Params = {
-    .max_rate = 20000.0f,        // 1000 rpm/s（推荐初始值）
+    .max_rate = 20000.0f / static_cast<float>(BSP::Motor::Dji::GM3508_REDUCTION_RATIO), // output rpm/s
     .control_period = 0.001f,   // 1ms（1kHz任务）
     .last_tar_speed = {0, 0, 0, 0}  // 上次目标速度初始为0
 };
@@ -249,6 +255,7 @@ BoardCommDebug_t BoardComm_Data = {
     .LY = 110,                   // 右摇杆Y中值
     .Rotating_vel = 110,         // 小陀螺速度中值
     .wheel = 0,                  // 拨轮中值
+    .Yaw_encoder_raw_angle = 0.0f,
     .Yaw_encoder_angle_err = 0.0f,
     .chassis_mode = 0,
     .friction_enabled = 0,

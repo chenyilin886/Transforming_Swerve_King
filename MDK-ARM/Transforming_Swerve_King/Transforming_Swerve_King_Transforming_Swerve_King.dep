@@ -4799,12 +4799,12 @@ I (..\BSP\Motor\Dji\..\..\..\HAL\CAN\can_hal.hpp)(0x6A397502)
 I (..\BSP\Motor\Lk\Lk_motor.hppL.\BSP\Motor\Lk\..\MotorBase.hpp)(0x00000000)
 I (..\BSP\Motor\Lk\..\..\..\HAL\CAN\can_hal.hpp..\BSP\Remote\DR16.hpp)(0x00000000)
 I (..\Core\Inc\usart.h..\BSP\Remote\..\..\APP\Variable.hpp)(0x00000000)
-I (..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A3975E2)
+I (..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A7A056A)
 I (..\BSP\Remote\..\..\APP\..\BSP\Motor\Lk\Lk_motor.hpp)(0x6A39785E)
 I (..\BSP\Remote\..\..\APP\..\Algorithm\PID.hpp)(0x6A3BB004)
 I (..\BSP\Remote\..\..\APP\..\Algorithm\..\BSP\stdxxx.hpp)(0x6A3A94E0)
 I (..\BSP\Remote\..\..\APP\..\Algorithm\Tools.hpp)(0x6A3AB5B0)
-I (..\BSP\..\APP\Communication\BoardComm.hpp)(0x6A60BB66)
+I (..\BSP\..\APP\Communication\BoardComm.hpp)(0x6A7D8C5F)
 I (..\BSP\..\BSP\Common\StateWatch\state_watch.hpp)(0x6A397569)
 F (../BSP/Common/StateWatch/state_watch.cpp)(0x6A397570)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/state_watch.o -MD)
 I (..\BSP\Common\StateWatch\state_watch.hpp)(0x6A397569)
@@ -5349,8 +5349,8 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\stdlib.h)(0x6569B010)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdlib.h)(0x6569B012)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\string.h)(0x6569B010)
 I (C:\Keil_v5\ARM\ARMCLANG\include\string.h)(0x6569B012)
-I (..\Algorithm\..\APP\Variable.hpp)(0x6A61ECF7)
-I (..\Algorithm\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A3975E2)
+I (..\Algorithm\..\APP\Variable.hpp)(0x6A83F901)
+I (..\Algorithm\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A7A056A)
 I (..\Algorithm\..\APP\..\BSP\Motor\Dji\..\MotorBase.hpp)(0x6A3978A4)
 I (..\Algorithm\..\APP\..\BSP\Motor\Dji\..\..\Common\StateWatch\state_watch.hpp)(0x6A397569)
 I (..\Core\Inc\main.hP.\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x00000000)
@@ -5975,8 +5975,8 @@ I (..\Algorithm\..\BSP\Motor\Lk\Lk_motor.hpp)(0x6A39785E)
 F (..\Algorithm\PID.hpp)(0x6A3BB004)()
 F (..\Algorithm\Tools.hpp)(0x6A3AB5B0)()
 F (..\Algorithm\Calibration.hpp)(0x6A3BB03D)()
-F (../Algorithm/Kinematics.cpp)(0x6A5F22BE)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/kinematics.o -MD)
-I (..\Algorithm\Kinematics.hpp)(0x6A3BEC38)
+F (../Algorithm/Kinematics.cpp)(0x6A83F91C)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/kinematics.o -MD)
+I (..\Algorithm\Kinematics.hpp)(0x6A7A05E8)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\stdint.h)(0x64F9642C)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__config)(0x6569B00C)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x6569B012)
@@ -6144,8 +6144,8 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\stdlib.h)(0x6569B010)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdlib.h)(0x6569B012)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\string.h)(0x6569B010)
 I (C:\Keil_v5\ARM\ARMCLANG\include\string.h)(0x6569B012)
-I (..\Algorithm\..\APP\Variable.hpp)(0x6A61ECF7)
-I (..\Algorithm\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A3975E2)
+I (..\Algorithm\..\APP\Variable.hpp)(0x6A83F901)
+I (..\Algorithm\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A7A056A)
 I (..\Algorithm\..\APP\..\BSP\Motor\Dji\..\MotorBase.hpp)(0x6A3978A4)
 I (..\Algorithm\..\APP\..\BSP\Motor\Dji\..\..\Common\StateWatch\state_watch.hpp)(0x6A397569)
 I (..\Core\Inc\main.hP.\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x00000000)
@@ -6767,9 +6767,9 @@ I (..\Algorithm\..\APP\..\Algorithm\PID.hpp)(0x6A3BB004)
 I (..\Algorithm\..\APP\..\Algorithm\..\BSP\stdxxx.hpp)(0x6A3A94E0)
 I (..\Algorithm\..\APP\..\Algorithm\Tools.hpp)(0x6A3AB5B0)
 I (..\Algorithm\..\Algorithm\Tools.hpp)(0x6A3AB5B0)
-F (..\Algorithm\Kinematics.hpp)(0x6A3BEC38)()
-F (../APP/Variable.cpp)(0x6A634552)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/variable.o -MD)
-I (..\APP\Variable.hpp)(0x6A61ECF7)
+F (..\Algorithm\Kinematics.hpp)(0x6A7A05E8)()
+F (../APP/Variable.cpp)(0x6A840434)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/variable.o -MD)
+I (..\APP\Variable.hpp)(0x6A83F901)
 I (..\APP\..\BSP\Motor\Dji\..\MotorBase.hpp)(0x6A3978A4)
 I (..\APP\..\BSP\Motor\Dji\..\..\Common\StateWatch\state_watch.hpp)(0x6A397569)
 I (..\Core\Inc\main.hr.\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x00000000)
@@ -7556,7 +7556,7 @@ I (..\APP\..\BSP\Motor\Lk\..\MotorBase.hpp)(0x6A3978A4)
 I (..\APP\..\BSP\Motor\Lk\..\..\..\HAL\CAN\can_hal.hpp)(0x6A397502)
 I (..\APP\..\Algorithm\PID.hpp..\APP\..\Algorithm\..\BSP\stdxxx.hpp)(0x00000000)
 I (..\APP\..\Algorithm\Tools.hpp)(0x6A3AB5B0)
-F (../APP/RemoteControl.cpp)(0x6A61F136)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/remotecontrol.o -MD)
+F (../APP/RemoteControl.cpp)(0x6A7C860D)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/remotecontrol.o -MD)
 I (..\APP\RemoteControl.hpp)(0x6A3C185B)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\stdint.h)(0x64F9642C)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__config)(0x6569B00C)
@@ -7755,8 +7755,8 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr_ex.h)(0x6A26780D)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x6A26780D)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x6A26780D)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x6A26780D)
-I (..\APP\..\BSP\Remote\..\..\APP\Variable.hpp)(0x6A61ECF7)
-I (..\APP\..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A3975E2)
+I (..\APP\..\BSP\Remote\..\..\APP\Variable.hpp)(0x6A83F901)
+I (..\APP\..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A7A056A)
 I (..\APP\..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\..\MotorBase.hpp)(0x6A3978A4)
 I (..\APP\..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\..\..\Common\StateWatch\state_watch.hpp)(0x6A397569)
 I (..\APP\..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\..\..\..\HAL\CAN\can_hal.hpp)(0x6A397502)
@@ -8395,7 +8395,7 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__type_traits\is_constant_evaluated.h)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\string.h)(0x6569B010)
 I (C:\Keil_v5\ARM\ARMCLANG\include\string.h)(0x6569B012)
 F (../APP/Vofa.hpp)(0x6A3D4753)()
-F (../APP/Communication/BoardComm.cpp)(0x6A60BB78)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/boardcomm.o -MD)
+F (../APP/Communication/BoardComm.cpp)(0x6A7D8C5F)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/boardcomm.o -MD)
 I (..\Core\Inc\main.ho.\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x00000000)
 I (..\Core\Inc\stm32f4xx_hal_conf.h)(0x6A3B9D48)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h)(0x6A26780D)
@@ -9176,8 +9176,8 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__functional\not_fn.h)(0x6569AFF6)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__functional\pointer_to_binary_function.h)(0x64F96428)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__functional\pointer_to_unary_function.h)(0x64F96428)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__functional\unary_negate.h)(0x64F96428)
-I (..\APP\Communication\..\Variable.hpp)(0x6A61ECF7)
-I (..\APP\Communication\..\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A3975E2)
+I (..\APP\Communication\..\Variable.hpp)(0x6A83F901)
+I (..\APP\Communication\..\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A7A056A)
 I (..\APP\Communication\..\..\BSP\Motor\Dji\..\MotorBase.hpp)(0x6A3978A4)
 I (..\APP\Communication\..\..\BSP\Motor\Dji\..\..\Common\StateWatch\state_watch.hpp)(0x6A397569)
 I (..\APP\Communication\..\..\BSP\Motor\Dji\..\..\..\HAL\CAN\can_hal.hpp)(0x6A397502)
@@ -9198,7 +9198,7 @@ I (..\Middlewares\Third_Party\FreeRTOS\Source\include\mpu_wrappers.h)(0x6A267759
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\task.h)(0x6A267759)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\list.h)(0x6A267759)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.h)(0x6A267759)
-F (../APP/Communication/BoardComm.hpp)(0x6A60BB66)()
+F (../APP/Communication/BoardComm.hpp)(0x6A7D8C5F)()
 F (../BSP/Remote/DR16.cpp)(0x6A3C2432)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/dr16.o -MD)
 I (..\BSP\Remote\DR16.hpp)(0x6A3C2439)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x6A26780D)
@@ -9235,8 +9235,8 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr_ex.h)(0x6A26780D)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x6A26780D)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x6A26780D)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x6A26780D)
-I (..\BSP\Remote\..\..\APP\Variable.hpp)(0x6A61ECF7)
-I (..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A3975E2)
+I (..\BSP\Remote\..\..\APP\Variable.hpp)(0x6A83F901)
+I (..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A7A056A)
 I (..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\..\MotorBase.hpp)(0x6A3978A4)
 I (..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\..\..\Common\StateWatch\state_watch.hpp)(0x6A397569)
 I (..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\..\..\..\HAL\CAN\can_hal.hpp)(0x6A397502)
@@ -10771,7 +10771,7 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__functional\not_fn.h)(0x6569AFF6)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__functional\pointer_to_binary_function.h)(0x64F96428)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__functional\pointer_to_unary_function.h)(0x64F96428)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__functional\unary_negate.h)(0x64F96428)
-I (..\Task\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A3975E2)
+I (..\Task\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A7A056A)
 I (..\Task\..\BSP\Motor\Dji\..\MotorBase.hpp)(0x6A3978A4)
 I (..\Task\..\BSP\Motor\Dji\..\..\Common\StateWatch\state_watch.hpp)(0x6A397569)
 I (..\Task\..\BSP\Motor\Dji\..\..\..\HAL\CAN\can_hal.hpp)(0x6A397502)
@@ -10779,15 +10779,15 @@ I (..\Task\..\BSP\Motor\Lk\Lk_motor.hpp)(0x6A39785E)
 I (..\Task\..\BSP\Motor\Lk\..\MotorBase.hpp)(0x6A3978A4)
 I (..\Task\..\BSP\Motor\Lk\..\..\..\HAL\CAN\can_hal.hpp)(0x6A397502)
 I (..\Task\..\BSP\Remote\DR16.hpp..\Core\Inc\usart.h)(0x00000000)
-I (..\Task\..\BSP\Remote\..\..\APP\Variable.hpp)(0x6A61ECF7)
-I (..\Task\..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A3975E2)
+I (..\Task\..\BSP\Remote\..\..\APP\Variable.hpp)(0x6A83F901)
+I (..\Task\..\BSP\Remote\..\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A7A056A)
 I (..\Task\..\BSP\Remote\..\..\APP\..\BSP\Motor\Lk\Lk_motor.hpp)(0x6A39785E)
 I (..\Task\..\BSP\Remote\..\..\APP\..\Algorithm\PID.hpp)(0x6A3BB004)
 I (..\Task\..\BSP\Remote\..\..\APP\..\Algorithm\..\BSP\stdxxx.hpp)(0x6A3A94E0)
 I (..\Task\..\BSP\Remote\..\..\APP\..\Algorithm\Tools.hpp)(0x6A3AB5B0)
 I (..\Task\..\APP\Vofa.hpp..\Task\..\APP\Communication\BoardComm.hpp)(0x00000000)
 I (..\BSP\..\BSP\Common\StateWatch\state_watch.hpp)(0x6A397569)
-F (../Task/ChassisTask.cpp)(0x6A61BED6)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/chassistask.o -MD)
+F (../Task/ChassisTask.cpp)(0x6A8345E4)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../BSP -I ../BSP/Common/StateWatch -I ../BSP/Motor -I ../BSP/Motor/Dji -I ../BSP/Motor/Lk -I ../HAL/CAN -I ../HAL/CAN/interface -I ../HAL/CAN/impl -I ../Algorithm -I ../APP -I ../APP/Communication -I ../Task -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I ../Middlewares/Third_Party/FreeRTOS/Source/portable-I./RTE/_Transforming_Swerve_King-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include-IC:/Users/chen'yi'lin/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="539" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o ./transforming_swerve_king/chassistask.o -MD)
 I (..\Task\ChassisTask.hpp)(0x6A3D1C73)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\stdint.h)(0x64F9642C)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\__config)(0x6569B00C)
@@ -10956,7 +10956,7 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\stdlib.h)(0x6569B010)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdlib.h)(0x6569B012)
 I (C:\Keil_v5\ARM\ARMCLANG\include\libcxx\string.h)(0x6569B010)
 I (C:\Keil_v5\ARM\ARMCLANG\include\string.ht\APP\Variable.hpp)(0x00000000)
-I (..\Task\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A3975E2)
+I (..\Task\..\APP\..\BSP\Motor\Dji\DjiMotor.hpp)(0x6A7A056A)
 I (..\Task\..\APP\..\BSP\Motor\Dji\..\MotorBase.hpp)(0x6A3978A4)
 I (..\Task\..\APP\..\BSP\Motor\Dji\..\..\Common\StateWatch\state_watch.hpp)(0x6A397569)
 I (..\Core\Inc\main.hB.\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x00000000)

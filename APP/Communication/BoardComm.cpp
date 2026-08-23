@@ -70,6 +70,7 @@ void Gimbal_to_Chassis::Init()
     BoardComm_Data.LX = 110;
     BoardComm_Data.LY = 110;
     BoardComm_Data.Rotating_vel = 110;
+    BoardComm_Data.Yaw_encoder_raw_angle = 0.0f;
     BoardComm_Data.Yaw_encoder_angle_err = 0.0f;
     BoardComm_Data.chassis_mode = 0;
     BoardComm_Data.friction_enabled = 0;
@@ -157,7 +158,25 @@ float Gimbal_to_Chassis::getWheel()
  */
 float Gimbal_to_Chassis::getEncoderAngleErr()
 {
-    return direction_.Yaw_encoder_angle_err;
+    return CalcYawEncoderAngleErr();
+}
+
+float Gimbal_to_Chassis::CalcYawEncoderAngleErr()
+{
+    float yaw_err = (direction_.Yaw_encoder_angle_err - ChassisFollow_Params.yaw_encoder_offset) *
+                    ChassisFollow_Params.yaw_encoder_direction -
+                    ChassisFollow_Params.yaw_target_offset;
+
+    while (yaw_err > 3.141592653589793f)
+    {
+        yaw_err -= 6.283185307179586f;
+    }
+    while (yaw_err < -3.141592653589793f)
+    {
+        yaw_err += 6.283185307179586f;
+    }
+
+    return yaw_err;
 }
 
 /**
@@ -265,7 +284,8 @@ void Gimbal_to_Chassis::ProcessReceivedData()
     BoardComm_Data.LY = direction_.LY;
     BoardComm_Data.Rotating_vel = direction_.Rotating_vel;
     BoardComm_Data.wheel = direction_.wheel;
-    BoardComm_Data.Yaw_encoder_angle_err = direction_.Yaw_encoder_angle_err;
+    BoardComm_Data.Yaw_encoder_raw_angle = direction_.Yaw_encoder_angle_err;
+    BoardComm_Data.Yaw_encoder_angle_err = CalcYawEncoderAngleErr();
     BoardComm_Data.chassis_mode = raw_chassis_mode_;
     BoardComm_Data.friction_enabled = ui_list_.friction_enabled;
     BoardComm_Data.Vision = ui_list_.Vision;

@@ -97,6 +97,8 @@ typedef struct
                             // Watch 中可观察，判断是否需要重新校准
     uint8_t Calib_Step;     // 校准步骤：0=等待开始，1=记录offset，2=完成
                             // Watch 中可观察，调试校准流程
+
+    float max_steer_speed;  // steering angle-loop output limit (rpm)
 } Steer_Data_t;
 
 // ===== 3508 速度环 PID 参数（Watch 可在线调参）=====
@@ -169,6 +171,10 @@ typedef struct
                            // 推荐值：6.0（约360°/s）
                            // 物理意义：限制底盘旋转速度，防止过快旋转
                            // 调参范围：4.0~10.0 rad/s（约230°~570°/s）
+
+    float yaw_encoder_offset;    // raw yaw encoder angle when gimbal forward aligns with chassis forward (rad)
+    float yaw_encoder_direction; // yaw encoder sign: use 1 or -1
+    float yaw_target_offset;     // follow target offset (rad), 0 means forward-to-forward align
     
     // ===== PID实例参数 =====
     float Break_I;         // 积分隔离阈值（rad）
@@ -230,6 +236,11 @@ typedef struct
     float RotationalGain;   // 旋转增益系数
                             // Watch 中可修改，用于调整旋转响应
                             // 典型值：1.0
+
+    float MaxWheelSpeedRpm; // unified wheel speed limit at gearbox output (rpm)
+
+    float Wheel_Direction[4]; // 轮向电机方向系数，1=正转，-1=反转
+                              // Watch 中可修改，用于补偿电机安装方向
 } Kinematics_Params_t;
 
 extern Kinematics_Params_t Kinematics_Params;
@@ -415,7 +426,8 @@ typedef struct
     uint8_t LY;                        // 右摇杆Y（0-220，中值110）
     uint8_t Rotating_vel;              // 小陀螺速度
     int8_t wheel;                      // 拨轮值（-127~127，中值0）
-    float Yaw_encoder_angle_err;       // 云台-底盘角度误差（rad）
+    float Yaw_encoder_raw_angle;       // raw yaw encoder angle received from gimbal (rad)
+    float Yaw_encoder_angle_err;       // computed chassis follow yaw error (rad)
     uint8_t chassis_mode;              // 底盘模式位域
     uint8_t friction_enabled;          // 摩擦轮使能
     uint8_t Vision;                    // 视觉状态

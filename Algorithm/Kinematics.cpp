@@ -123,8 +123,9 @@ void Kinematics_t::InverseKinematics()
         tmp_velocity_modulus[i] = sqrtf(tmp_velocity_x[i] * tmp_velocity_x[i] +
                                         tmp_velocity_y[i] * tmp_velocity_y[i]);
 
-        // 转换为 rpm（电机控制单位）
-        Wheel_Data.tar_speed[i] = mps2rpm(tmp_velocity_modulus[i], S);
+        // 转换为减速箱输出轴 rpm，与 Motor3508.getVelocityRpm() 单位一致
+        // 乘以方向系数，补偿电机安装方向（1=正转，-1=反转）
+        Wheel_Data.tar_speed[i] = mps2rpm(tmp_velocity_modulus[i], S) * Kinematics_Params.Wheel_Direction[i];
 
         // 计算目标角度（弧度）
         float tar_angle_rad = atan2f(tmp_velocity_y[i], tmp_velocity_x[i]) +
@@ -147,6 +148,23 @@ void Kinematics_t::InverseKinematics()
 
     // 执行就近转位处理（避免舵轮转过 180° 以上）
     NearestTransposition();
+
+    // 四轮统一限速：保留运动学速度比例，避免平移和旋转叠加后单轮超速。
+    float max_abs_speed = 0.0f;
+    for (int i = 0; i < 4; i++)
+    {
+        max_abs_speed = fmaxf(max_abs_speed, fabsf(Wheel_Data.tar_speed[i]));
+    }
+
+    if (Kinematics_Params.MaxWheelSpeedRpm > 0.0f &&
+        max_abs_speed > Kinematics_Params.MaxWheelSpeedRpm)
+    {
+        float scale = Kinematics_Params.MaxWheelSpeedRpm / max_abs_speed;
+        for (int i = 0; i < 4; i++)
+        {
+            Wheel_Data.tar_speed[i] *= scale;
+        }
+    }
 }
 
 /**
@@ -185,11 +203,14 @@ void Kinematics_t::ForwardKinematics()
     // 计算各轮速度贡献
     for (int i = 0; i < 4; i++)
     {
-        // 获取轮子反馈速度（rpm → m/s）
-        float wheel_speed_mps = rpm2mps(Steer_Data.cur_speed[i], S);
+        // 3508 反馈已按减速比换算为轮端输出轴 rpm。
+        float wheel_speed_mps = rpm2mps(
+            BSP::Motor::Dji::Motor3508.getVelocityRpm(i + 1),
+            S);
 
-        // 获取舵向真实角度（度 → 弧度）
-        float steer_angle_rad = deg2rad(Steer_Data.real_angle[i]);
+        // IK 给编码器目标叠加了 Phase；FK 需扣除 Phase 还原物理滚动方向。
+        float steer_angle_rad = deg2rad(Steer_Data.real_angle[i]) -
+                                Kinematics_Params.Phase[i];
 
         // 计算轮子在底盘坐标系中的速度分量
         float wheel_vx = wheel_speed_mps * cosf(steer_angle_rad);

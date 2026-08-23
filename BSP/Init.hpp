@@ -51,7 +51,7 @@ typedef struct
 {
     /* ===== 4 个 M3508 驱动电机反馈 ===== */
     float drive_angle_deg[4];   // 单圈角度（度），范围 [0,360)
-    float drive_speed_rpm[4];   // 转速（rpm）
+    float drive_speed_rpm[4];   // 减速箱输出轴转速（rpm）
     float drive_current_a[4];   // 电流（A）
     float drive_temp_c[4];      // 温度（摄氏度）
 

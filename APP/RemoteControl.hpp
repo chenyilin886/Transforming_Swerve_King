@@ -6,6 +6,7 @@
  *
  * 数据流：
  *   Remote_Data.channel[0~3] → RemoteControl.MapToChassis() → Wheel_Data.vx/vy/vw
+ *   云台在线时，平移输入会先按当前朝向旋转到车体坐标；小陀螺模式只额外决定 vw
  *
  * 映射关系：
  * - 右摇杆垂直（channel[1]）→ vx（前进/后退）

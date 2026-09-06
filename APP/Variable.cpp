@@ -11,7 +11,7 @@
 // ===== 3508 速度环 PID 参数 =====
 // 初始参数：kp=10, ki=0, kd=0（增量式 PID）
 // Watch 中可直接修改 Kpid_3508_vel.kp/ki/kd 进行在线调参
-Kpid_t Kpid_3508_vel(220, 0, 0);//160
+Kpid_t Kpid_3508_vel(160, 0, 0);//160
 
 // 4 个轮速度环 PID 实例（增量式）
 // 增量式 PID 不需要积分隔离和积分限幅（积分项只依赖当前误差）
@@ -27,7 +27,7 @@ PID pid_vel_Wheel[4] = {
 // kp=5.0：角度误差 1° → 目标速度 5 rpm（适中响应）
 // ki=0：角度环不使用积分（速度环会消除稳态误差）
 // kd=0：暂不使用微分（避免噪声放大）
-Kpid_t Kpid_4005_angle(15, 0, 0);
+Kpid_t Kpid_4005_angle(17, 0, 0);
 
 // 4 个舵向角度环 PID 实例（位置式）
 // Break_I=10：角度误差小于 10° 时才积分（当前 ki=0，此参数无效）
@@ -196,7 +196,7 @@ Kinematics_Params_t Kinematics_Params = {
         -3.0f * M_PI / 4.0f,// 轮3：-135°（左后方）
         -M_PI / 4.0f        // 轮4：-45°（右后方）
     },
-    .Phase = {-0.0285f, -0.04f, 0.0f, -0.01f},  // 相位补偿（2026-07-21 标定）
+    .Phase = {-0.0285f, -0.04f, 2.3f, -0.01f},  // 相位补偿（2026-07-21 标定）
     .SpeedGain = 1.0f,      // 速度增益系数
     .RotationalGain = 1.0f, // 旋转增益系数
     .MaxWheelSpeedRpm = 250.0f,
@@ -241,7 +241,7 @@ ChassisState_Data_t ChassisState_Data = {
 // max_delta_per_frame = max_rate * control_period = 1000 * 0.001 = 1 rpm
 // 每帧最多改变1 rpm，1秒内最多改变1000 rpm
 Ramp_Params_t Ramp_Params = {
-    .max_rate = 20000.0f / static_cast<float>(BSP::Motor::Dji::GM3508_REDUCTION_RATIO), // output rpm/s
+    .max_rate = 15000.0f / static_cast<float>(BSP::Motor::Dji::GM3508_REDUCTION_RATIO), // output rpm/s
     .control_period = 0.001f,   // 1ms（1kHz任务）
     .last_tar_speed = {0, 0, 0, 0}  // 上次目标速度初始为0
 };

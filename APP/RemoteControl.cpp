@@ -14,6 +14,23 @@
 // 全局遥控器速度映射实例
 RemoteControl_t RemoteControl;
 
+namespace
+{
+
+inline void RotateFieldCommandToChassis(float vx_raw, float vy_raw, float yaw_err, float &vx_out, float &vy_out)
+{
+    const float cos_yaw = cosf(yaw_err);
+    const float sin_yaw = sinf(yaw_err);
+
+    const float vx_rotated = vx_raw * cos_yaw + vy_raw * sin_yaw;
+    const float vy_rotated = -vx_raw * sin_yaw + vy_raw * cos_yaw;
+
+    vx_out = vx_rotated;
+    vy_out = vy_rotated;
+}
+
+} // namespace
+
 void RemoteControl_t::MapToChassis()
 {
     const bool gimbal_online = BoardComm::gimbal_to_chassis.isConnectOnline();
@@ -63,21 +80,29 @@ void RemoteControl_t::MapToChassis()
                 ChassisFollow_Params.max_vw);
             float vw_follow = pid_chassis_follow.GetCout();
 
-            float vx_rotated = vx_raw * cos(yaw_err) + vy_raw * sin(yaw_err);
-            float vy_rotated = -vx_raw * sin(yaw_err) + vy_raw * cos(yaw_err);
+            float vx_rotated = 0.0f;
+            float vy_rotated = 0.0f;
+            RotateFieldCommandToChassis(vy_raw, vx_raw, yaw_err, vx_rotated, vy_rotated);
 
-            Wheel_Data.vx = vy_rotated;
-            Wheel_Data.vy = vx_rotated;
+            Wheel_Data.vx = vx_rotated;
+            Wheel_Data.vy = vy_rotated;
             Wheel_Data.vw = vw_follow;
             return;
         }
 
         const bool rotating_mode = BoardComm::gimbal_to_chassis.getRotating();
-        const bool translation_enabled =
-            BoardComm::gimbal_to_chassis.getUniversal() || !rotating_mode;
+        float yaw_err = BoardComm::gimbal_to_chassis.getEncoderAngleErr();
+        while (yaw_err > 3.141592653589793f)
+            yaw_err -= 6.283185307179586f;
+        while (yaw_err < -3.141592653589793f)
+            yaw_err += 6.283185307179586f;
 
-        Wheel_Data.vx = translation_enabled ? vy_raw : 0.0f;
-        Wheel_Data.vy = translation_enabled ? vx_raw : 0.0f;
+        float vx_rotated = 0.0f;
+        float vy_rotated = 0.0f;
+        RotateFieldCommandToChassis(vy_raw, vx_raw, yaw_err, vx_rotated, vy_rotated);
+
+        Wheel_Data.vx = vx_rotated;
+        Wheel_Data.vy = vy_rotated;
         Wheel_Data.vw = rotating_mode ? rotating_vel * Remote_Params.max_vw : 0.0f;
         return;
     }

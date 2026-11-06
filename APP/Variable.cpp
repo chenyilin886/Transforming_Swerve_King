@@ -11,7 +11,7 @@
 // ===== 3508 速度环 PID 参数 =====
 // 初始参数：kp=10, ki=0, kd=0（增量式 PID）
 // Watch 中可直接修改 Kpid_3508_vel.kp/ki/kd 进行在线调参
-Kpid_t Kpid_3508_vel(160, 0, 0);//160
+Kpid_t Kpid_3508_vel(250, 0, 0);//250
 
 // 4 个轮速度环 PID 实例（增量式）
 // 增量式 PID 不需要积分隔离和积分限幅（积分项只依赖当前误差）
@@ -104,7 +104,7 @@ ChassisFollow_Params_t ChassisFollow_Params = {
     // ===== 控制参数 =====
     .dead_zone = 0.05f,      // 死区阈值（约3°）
     .max_vw = 8.0f, // 最大旋转速度
-    .yaw_encoder_offset = 0.1f,       // tune in Watch when gimbal/chassis forward are aligned
+    .yaw_encoder_offset = -1.54936314f,       // tune in Watch when gimbal/chassis forward are aligned
     .yaw_encoder_direction = 1.0f,    // set to -1 if follow rotates away from zero
     .yaw_target_offset = 0.0f,        // 0: chassis forward aligns with gimbal forward
     
@@ -196,7 +196,7 @@ Kinematics_Params_t Kinematics_Params = {
         -3.0f * M_PI / 4.0f,// 轮3：-135°（左后方）
         -M_PI / 4.0f        // 轮4：-45°（右后方）
     },
-    .Phase = {-0.0285f, -0.04f, 2.3f, -0.01f},  // 相位补偿（2026-07-21 标定）
+    .Phase = {-0.0285f, -0.04f, 2.3f, -0.01f},  // 相位补偿（ID3恢复为默认机械零位）
     .SpeedGain = 1.0f,      // 速度增益系数
     .RotationalGain = 1.0f, // 旋转增益系数
     .MaxWheelSpeedRpm = 250.0f,
